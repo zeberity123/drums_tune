@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+  <meta name="color-scheme" content="dark light">
+  <title>Drums Tune</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="theme.js"></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand"><img src="icon.svg" alt="">Drums Tune</div>
+    <div class="header-actions">
+      <button id="language" class="text-button" type="button" title="Language" data-i18n-attr="title"></button>
+      <button id="theme" class="icon-button theme-button" type="button" aria-label="Theme" title="Theme: dark or light" data-i18n-attr="title aria-label">
+        <svg class="sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="currentColor"/><g stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M8 1.5v1.4M8 13.1v1.4M1.5 8h1.4M13.1 8h1.4M3.4 3.4l1 1M11.6 11.6l1 1M3.4 12.6l1-1M11.6 4.4l1-1"/></g></svg>
+        <svg class="moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.8A5.6 5.6 0 0 1 6.2 2.5a5.6 5.6 0 1 0 7.3 7.3z" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- A newer release of the app, when there is one. -->
+    <aside id="update" class="update" hidden>
+      <span id="update-text"></span>
+      <button id="update-go" class="primary" type="button" data-i18n>Update</button>
+      <button id="update-later" class="icon-button" type="button" aria-label="Later" data-i18n-attr="aria-label">×</button>
+    </aside>
+    <!-- The kit: one chip per drum. -->
+    <nav class="kit" aria-label="Drums of the kit" data-i18n-attr="aria-label">
+      <div id="kit" class="kit-row" role="tablist"></div>
+      <button id="edit-kit" class="text-button" type="button" data-i18n>Kit</button>
+    </nav>
+
+    <!-- Which head, and what is read from it. -->
+    <section class="choices">
+      <div class="segmented" id="head" role="radiogroup" aria-label="Head" data-i18n-attr="aria-label">
+        <button type="button" role="radio" data-value="batter">Batter head</button>
+        <button type="button" role="radio" data-value="resonant">Resonant head</button>
+        <button type="button" role="radio" data-value="note">Drum note</button>
+      </div>
+    </section>
+
+    <!-- What was heard. -->
+    <section id="meter" class="meter" aria-live="polite" data-state="idle">
+      <div class="meter-top">
+        <span id="meter-label" class="section-label"></span>
+        <button id="filter" class="pill" type="button" aria-pressed="false" title="Listen only near the target" data-i18n-attr="title"></button>
+      </div>
+      <div class="readout">
+        <span id="hz" class="hz empty">—</span><span class="unit">Hz</span>
+        <span id="note" class="note"></span>
+      </div>
+      <div class="gauge" aria-hidden="true">
+        <div class="gauge-track"><i class="gauge-zone"></i><i class="gauge-centre"></i><i id="needle" class="gauge-needle" hidden></i></div>
+        <div class="gauge-scale"><span data-i18n>low</span><span id="target-text" class="mono"></span><span data-i18n>high</span></div>
+      </div>
+      <p id="advice" class="advice"></p>
+      <div id="partials" class="partials" hidden></div>
+      <div class="level" aria-hidden="true"><i id="level"></i></div>
+    </section>
+
+    <!-- The head seen from above: its lugs and what each one read. -->
+    <section class="lugs">
+      <div id="lug-map" class="lug-map"></div>
+      <div class="lug-actions">
+        <div class="stepper" aria-label="Number of lugs" data-i18n-attr="aria-label">
+          <button id="fewer-lugs" class="icon-button" type="button" aria-label="Fewer lugs" data-i18n-attr="aria-label">−</button>
+          <span id="lug-count" class="mono"></span>
+          <button id="more-lugs" class="icon-button" type="button" aria-label="More lugs" data-i18n-attr="aria-label">+</button>
+        </div>
+        <span id="spread" class="spread"></span>
+        <button id="clear-lugs" class="text-button" type="button" data-i18n>Clear</button>
+      </div>
+    </section>
+
+    <!-- What the drum is tuned to. -->
+    <section class="setup">
+      <h2 class="section-label" data-i18n>Shell</h2>
+      <div class="segmented" id="shell" role="radiogroup" aria-label="Shell" data-i18n-attr="aria-label"></div>
+      <p id="shell-note" class="hint"></p>
+      <h2 class="section-label" data-i18n>Tuning</h2>
+      <div class="segmented" id="tuning" role="radiogroup" aria-label="Tuning" data-i18n-attr="aria-label"></div>
+      <p id="tuning-note" class="hint"></p>
+      <h2 class="section-label" data-i18n>Sustain of the toms</h2>
+      <div class="segmented" id="sustain" role="radiogroup" aria-label="Sustain of the toms" data-i18n-attr="aria-label"></div>
+      <p id="sustain-note" class="hint"></p>
+      <h2 class="section-label" data-i18n>Targets for this drum</h2>
+      <dl id="targets" class="targets"></dl>
+      <p id="target-note" class="hint" hidden></p>
+      <div class="target-adjust">
+        <span data-i18n>Target</span>
+        <button id="target-down" class="icon-button" type="button" aria-label="Lower the target" data-i18n-attr="aria-label">−</button>
+        <span id="target-value" class="mono"></span>
+        <button id="target-up" class="icon-button" type="button" aria-label="Raise the target" data-i18n-attr="aria-label">+</button>
+        <button id="target-reset" class="text-button" type="button" data-i18n hidden>Reset</button>
+      </div>
+      <h2 class="section-label" data-i18n>Listening</h2>
+      <label class="row"><span data-i18n>Sensitivity</span><input id="sensitivity" type="range" min="-65" max="-25" step="1"></label>
+      <label class="row switch-row"><span data-i18n>Go to the next lug after each tap</span><input id="auto-next" type="checkbox" class="switch"></label>
+      <p class="hint" id="how"></p>
+      <p class="hint sources" id="sources"></p>
+    </section>
+  </main>
+
+  <footer class="listen-bar">
+    <button id="listen" class="listen" type="button" aria-pressed="false"><span class="dot" aria-hidden="true"></span><span id="listen-text"></span></button>
+  </footer>
+
+  <dialog id="kit-dialog" class="sheet">
+    <form method="dialog">
+      <div class="sheet-head"><h2 data-i18n>Kit</h2><button class="text-button" value="close" data-i18n>Done</button></div>
+      <ul id="kit-list" class="kit-list"></ul>
+      <div class="kit-add">
+        <select id="add-kind" aria-label="Drum" data-i18n-attr="aria-label"></select>
+        <select id="add-size" aria-label="Size" data-i18n-attr="aria-label"></select>
+        <button id="add-drum" class="primary" type="button" data-i18n>Add</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toasts" class="toasts" aria-live="assertive"></div>
+</body>
+</html>

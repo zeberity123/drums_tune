@@ -1,0 +1,27 @@
+# node
+node_modules/
+diagnostics/
+
+# tauri
+src-tauri/target/
+src-tauri/gen/schemas/
+src-tauri/permissions/
+
+# android: the project in src-tauri/gen/android is kept, what building it leaves behind is not
+src-tauri/gen/android/.gradle/
+src-tauri/gen/android/**/build/
+src-tauri/gen/android/local.properties
+src-tauri/gen/android/app/src/main/jniLibs/
+src-tauri/gen/android/app/src/main/assets/tauri.conf.json
+src-tauri/gen/android/app/tauri.properties
+src-tauri/gen/android/buildSrc/.gradle/
+src-tauri/gen/android/key.properties
+*.jks
+*.keystore
+dist/
+
+# Editor / OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

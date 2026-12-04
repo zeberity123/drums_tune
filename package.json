@@ -1,0 +1,19 @@
+{
+  "name": "drums-tune",
+  "productName": "Drums Tune",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Drum tuner for Android: listens to a tap and shows its pitch, with targets for maple, birch and oak shells.",
+  "author": "zeberity123",
+  "scripts": {
+    "start": "tauri dev --no-dev-server --no-watch",
+    "tauri": "tauri",
+    "android": "powershell -ExecutionPolicy Bypass -File packaging/build-android.ps1",
+    "release": "powershell -ExecutionPolicy Bypass -File packaging/release.ps1",
+    "test:window": "node scripts/test-window.cjs"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.12.6",
+    "playwright": "1.63.0"
+  }
+}

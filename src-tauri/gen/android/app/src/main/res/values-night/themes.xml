@@ -1,0 +1,6 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- The window behind the page, and behind the system bars: the colour of the page itself. -->
+    <style name="Theme.drums_tune" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:windowBackground">@color/page</item>
+    </style>
+</resources>
