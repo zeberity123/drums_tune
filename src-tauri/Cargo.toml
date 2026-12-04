@@ -1,6 +1,6 @@
 [package]
 name = "drums-tune"
-version = "0.1.0"
+version = "0.1.1"
 description = "Drum tuner: hears a tap and shows its pitch"
 authors = ["zeberity123"]
 edition = "2021"

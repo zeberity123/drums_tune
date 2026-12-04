@@ -1,7 +1,7 @@
 {
   "name": "drums-tune",
   "productName": "Drums Tune",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Drum tuner for Android: listens to a tap and shows its pitch, with targets for maple, birch and oak shells.",
   "author": "zeberity123",
